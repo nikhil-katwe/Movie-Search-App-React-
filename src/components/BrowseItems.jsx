@@ -6,14 +6,14 @@ import BrowseFilters from "./BrowseFilters";
 import LoadMoreButton from "./LoadMoreButton";
 
 export default function BrowseItems() {
-  const api_key = import.meta.env.local.VITE_TMDB_API_KEY;
+  const api_key = import.meta.env.VITE_TMDB_API_KEY;
   const [data, setData] = useState([]);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [totalPages, setTotalPages] = useState(1);
 
   const newItemsRef = useRef(null);
- const [newItemsStartIndex, setNewItemsStartIndex] = useState(0);
+  const [newItemsStartIndex, setNewItemsStartIndex] = useState(0);
 
   const { mediaType, category, timeWindow } = useParams();
 
@@ -21,7 +21,7 @@ export default function BrowseItems() {
   let endpoint;
 
   if (timeWindow) {
-    endpoint = `trendimg/${mediaType}/${timeWindow}`;
+    endpoint = `trending/${mediaType}/${timeWindow}`;
   } else {
     endpoint = `${mediaType}/${category}`;
   }
@@ -128,7 +128,7 @@ export default function BrowseItems() {
   return (
     <div className="browse-main-container">
 
-      <BrowseFilters />
+      {!loading && <BrowseFilters />}
 
       <div className="browse-main-child">
 
