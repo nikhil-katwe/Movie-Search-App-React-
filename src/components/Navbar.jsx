@@ -4,6 +4,7 @@ export default function NavBar(){
   const active = useMatch("/browse/trending/*");
   const active2 = useMatch("/browse/movie/*");
   const active3 = useMatch("/browse/tv/*");
+  const active4 = useMatch("/watchlist/*");
   return (
     <div className = "navbar2">
       <div className = "navbar2-name"><NavLink to = "/">Movie<span>Guide</span></NavLink></div>
@@ -17,6 +18,9 @@ export default function NavBar(){
         </NavLink>
         <NavLink className={() => active3 ? "navbar2-link button-on" : "navbar2-link button-off"} to = "/browse/tv/popular">
           TV shows
+        </NavLink>
+        <NavLink className={() => active4 ? "navbar2-link button-on" : "navbar2-link button-off"} to = "/watchlist">
+          Watchlist
         </NavLink>
      
       </div>

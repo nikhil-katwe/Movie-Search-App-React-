@@ -360,11 +360,13 @@ button{
 }
 .navbar2-buttons-container{
   display:flex;
-  width:25%;
+  width:30%;
   align-items:center;
+  white-space:nowrap;
 }
 .navbar2-buttons-container a{
   display:inline-block;
+  white-space:nowrap;
   margin-right:40px;
   padding:12px 25px 12px 25px;
   border-radius:20px;
@@ -665,4 +667,65 @@ button{
 }
 a{
   cursor:pointer;
+}
+.watchlist{
+  min-height:100vh;
+  background-color:#0e0e0e;
+}
+.watchlist-main1{
+  display:flex;
+  justify-content:center;
+  min-height:100vh;
+  
+}
+.watchlist-main2{
+  height:100%;
+  display:grid;
+  gap:15px;
+  grid-template-columns:repeat(6,300px);
+  width:97%;
+
+}
+.watchlist-card{
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+  height:500px;
+  text-decoration:none;
+
+}
+.watchlist-card-image{
+  flex:4.2;
+
+}
+.watchlist-card-image img{
+  height:100%;
+  width:100%;
+  border:solid 1px #303030;
+  border-radius:5px;
+}
+
+.watchlist-card-details{
+  z-index:100;
+  flex:1;
+
+}
+.watchlist-card-details p{
+  color:white;
+  font-size:19px;
+}
+.your-watchlist{
+  margin-left:30px;
+  font-size:30px;
+  color:white;
+}
+.watchlist-empty{
+  text-align:center;
+  color:white;
+  font-size:20px;
+  transform:translateY(200px);
+}
+.no-watchlist{
+  min-height:100vh;
+  background-color:#0e0e0e;
 }

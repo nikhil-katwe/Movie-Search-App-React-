@@ -4,6 +4,7 @@ import Category from "./pages/Category";
 import Browse from "./pages/Browse";
 import BrowseItems from "./components/BrowseItems";
 import Details from "./pages/Details";
+import Watchlist from "./pages/Watchlist";
 
 export default function App(){
   return (
@@ -19,6 +20,7 @@ export default function App(){
       </Route>
 
       <Route path = "/details/:id/:mediaType" element = {<Details/>}/>
+      <Route path = "/watchlist" element = {<Watchlist />}/>
     </Routes>
   )
 }

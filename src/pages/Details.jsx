@@ -30,6 +30,14 @@ export default function Details() {
   const { mediaType, id } = useParams();
   console.log(mediaType, id);
 
+  function addToWatchlist(){
+    const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+    const check = watchlist.some((item) => item.id === data.id  );
+    if(!check)
+      watchlist.push({...data,media_type:mediaType});
+    localStorage.setItem("watchlist",JSON.stringify(watchlist));
+  }
+
 
   useEffect(() => {
     async function getData() {
@@ -60,7 +68,7 @@ export default function Details() {
             <div className="details-info">
               <p className="details-info-title">{data.name || data.original_title}</p>
               <p className="details-info-overview">{data.overview}</p>
-              <a href = {youtubeUrl} target="_blank" className="trailer-link">Watch Trailer</a> <a className="favorite-link"><img src="/wishlist.png" /></a>
+              <a href = {youtubeUrl} target="_blank" className="trailer-link">Watch Trailer</a> <button onClick = {addToWatchlist} className="favorite-link"><img src="/wishlist.png" /></button>
               <div className="details-info2">
                 <div className="details-info2-child1"><p>{data.vote_average}/10</p></div>
                 <div className="details-info2-child2"><p>{data.runtime ? `${data.runtime}m` : `${data.number_of_seasons} seasons`} </p></div>
