@@ -29,6 +29,7 @@ export default function BrowseItems() {
   const url = `https://api.themoviedb.org/3/${endpoint}?api_key=${api_key}&page=${page}`;
 
   const categoryKey = `${mediaType}-${category}-${timeWindow}`;
+ 
 
   // Track which category the current data belongs to
   const [activeCategoryKey, setActiveCategoryKey] = useState(categoryKey);
@@ -134,6 +135,7 @@ export default function BrowseItems() {
 
         {data.map((item, index) => (
           <CategoryCards
+            mediaType = {mediaType}
             key={item.id}
             data={item}
             ref={

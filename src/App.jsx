@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import Category from "./pages/Category";
 import Browse from "./pages/Browse";
 import BrowseItems from "./components/BrowseItems";
+import Details from "./pages/Details";
 
 export default function App(){
   return (
@@ -16,6 +17,8 @@ export default function App(){
         <Route path = ":mediaType/:category" element = {<BrowseItems />}/>
 
       </Route>
+
+      <Route path = "/details/:id/:mediaType" element = {<Details/>}/>
     </Routes>
   )
 }
