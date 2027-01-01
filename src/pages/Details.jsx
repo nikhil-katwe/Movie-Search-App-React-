@@ -7,20 +7,40 @@ export default function Details() {
 
   const api_key = import.meta.env.VITE_TMDB_API_KEY;
   const [data, setData] = useState(null);
-  const imageUrl = `https://image.tmdb.org/t/p/original${data?.poster_path}`
+  const [videos, setVideos] = useState(null);
+  const imageUrl = `https://image.tmdb.org/t/p/original${data?.poster_path}`;
+
+  console.log(data);
+  console.log(videos);
+
+  let trailers;
+
+  if (videos != null) {
+    trailers = videos.results.filter((item) => {
+      return item.type === "Trailer";
+    })
+    console.log(trailers);
+  }
+
+  const trailerData = trailers?.[0];
+  let youtubeUrl = `https://www.youtube.com/watch?v=${trailerData?.key}`;
+  console.log(youtubeUrl);
+
+
   const { mediaType, id } = useParams();
   console.log(mediaType, id);
-  console.log(data);
 
 
   useEffect(() => {
     async function getData() {
-      const response = await fetch(`https://api.themoviedb.org/3/${mediaType}/${id}?api_key=${api_key}&append_to_response=credits`);
-      if (!response.ok)
-        throw new Error("Could not fetch data");
-      const data = await response.json();
-      console.log(data);
-      setData(data);
+      const response = await Promise.all([fetch(`https://api.themoviedb.org/3/${mediaType}/${id}?api_key=${api_key}&append_to_response=credits`), fetch(`https://api.themoviedb.org/3/${mediaType}/${id}/videos?api_key=${api_key}`)]);
+      const [data1, data2] = await Promise.all([
+        response[0].json(),
+        response[1].json()
+      ]);
+      console.log(data1);
+      setData(data1);
+      setVideos(data2);
     }
 
     const timer = setTimeout(() => {
@@ -31,8 +51,6 @@ export default function Details() {
 
   }, [mediaType, id]);
 
-
-
   return (
     <>
       {!data ? <div className="details-loader-container"><Loader /></div> : <>
@@ -42,7 +60,7 @@ export default function Details() {
             <div className="details-info">
               <p className="details-info-title">{data.name || data.original_title}</p>
               <p className="details-info-overview">{data.overview}</p>
-              <Link className = "trailer-link">Watch Trailer</Link> <Link className = "favorite-link"></Link>
+              <a href = {youtubeUrl} target="_blank" className="trailer-link">Watch Trailer</a> <a className="favorite-link"><img src="/wishlist.png" /></a>
               <div className="details-info2">
                 <div className="details-info2-child1"><p>{data.vote_average}/10</p></div>
                 <div className="details-info2-child2"><p>{data.runtime ? `${data.runtime}m` : `${data.number_of_seasons} seasons`} </p></div>
