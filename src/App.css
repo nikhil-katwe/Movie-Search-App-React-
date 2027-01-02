@@ -379,8 +379,37 @@ button{
   text-decoration:none;
 }
 .navbar2-search-container{
+  position:relative;
   width:25%;
   
+}
+.navbar-results-container.active{
+  z-index:100;
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  width:400px;
+  height:auto;;
+  background-color:#0F1115;;
+  top:62px;
+  border:1px solid gray;
+  overflow-y:auto;
+}
+.navbar-results-container{
+  display:none;
+}
+
+.navbar-results-container > a{
+  display:flex;
+  align-items:center;
+  flex:0 0 40px;
+  padding:0 12px;
+  color:white;
+  text-decoration:none;
+  border-bottom:1px solid gray;
+}
+.navbar-results-container > a:hover{
+  background-color:#2b313b;
 }
 .navbar2-search-container input{
   width:400px;
